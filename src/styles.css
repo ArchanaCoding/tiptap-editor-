@@ -1,0 +1,121 @@
+.app {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.panel {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  padding: 0.5rem;
+  border-bottom: 1px solid #ddd;
+  background: #f8f8f8;
+}
+
+.panel-body {
+  padding: 0.5rem;
+  overflow: auto;
+}
+
+.toolbar button {
+  margin-right: 0.5rem;
+}
+
+.editor {
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+  min-height: 200px;
+}
+
+.printContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.page {
+  width: 8.27in;
+  height: 11.69in;
+  background: white;
+  border: 1px solid #ccc;
+  position: relative;
+}
+
+.header, .footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0.3in;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.header {
+  top: 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.footer {
+  bottom: 0;
+  border-top: 1px solid #ddd;
+}
+.content {
+  position: absolute;
+  top: 96px;  
+  bottom: 96px; 
+  left: 0.6in;
+  right: 0.6in;
+}
+
+
+.page-break {
+  border: 0;
+  border-top: 2px dashed #aaa;
+  margin: 1rem 0;
+}
+
+.measureSandbox {
+  position: absolute;
+  visibility: hidden;
+  left: -9999px;
+  top: 0;
+  width: 7in;
+}
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .app {
+    display: block;
+  }
+
+  .panel:first-child {
+    display: none; /* hide editor when printing */
+  }
+
+  .panel {
+    border: none;
+  }
+
+  .printContainer {
+    padding: 0;
+  }
+
+  .page {
+    border: none;
+    box-shadow: none;
+    page-break-after: always;
+  }
+}
